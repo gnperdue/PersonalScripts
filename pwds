@@ -1,20 +1,16 @@
-#!/usr/bin/env python
-"""
-python pwds [n chars - default 20]
+#!/bin/zsh -f
+usage='usage: pwds [n]  (show the last n characters of pwd; the default is 20)'
 
-Show the last n characters of `pwd`. The default is 20.
-"""
-import sys
-import subprocess
+if [[ $1 == (-h|--help) ]]; then
+  print -r -- "$usage"
+  exit 0
+fi
 
-if '-h' in sys.argv or '--help' in sys.argv:
-    print(__doc__)
-    sys.exit(1)
+n=${1:-20}
+if [[ $n != <1-> ]]; then
+  print -ru2 -- "pwds: n must be a positive whole number, not '$n'"
+  print -ru2 -- "$usage"
+  exit 2
+fi
 
-nchars = 20
-
-if len(sys.argv) > 1:
-    nchars = int(sys.argv[1])
-
-mypwd = subprocess.check_output(["pwd"], shell=True)
-print "..." + mypwd.strip()[-nchars:] + "/"
+print -r -- "...${PWD[-n,-1]}/"

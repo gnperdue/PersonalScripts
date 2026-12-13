@@ -11,4 +11,5 @@ valid directory provided (it does not handle error well).
 * home - bash - open a Finder window in the user HOME area from Terminal.app in Mac OSX.
 * myps - bash - add some extra grep filtering to a ps command.
 * nicepath - bash - pretty print the PATH
+* pwds - zsh - print the last n characters of the current folder (default 20), as "...<path>/".
 * tstamp - bash - copy a file or directory into a new object with a new name of {date}{old name}.
