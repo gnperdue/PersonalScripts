@@ -1,11 +1,24 @@
-#!/bin/sh
+#!/bin/bash
+set -euo pipefail
 
+usage="usage: tstamp FILE-OR-FOLDER  (copies it beside itself as <seconds since 1970><name>)"
 if [ $# -ne 1 ]; then
- echo Please supply a file name.
- exit 0
+  echo "$usage" >&2
+  exit 2
 fi
 
-DAT=`date -u +%s`
-cp -r $1 $DAT$1
+dir=$(dirname -- "$1")
+base=$(basename -- "$1")
+case $base in
+. | .. | /)
+  echo "tstamp: name a file or folder, not '$1'" >&2
+  exit 2
+  ;;
+esac
 
-exit 0
+dest="$dir/$(date -u +%s)$base"
+if [ -e "$dest" ]; then
+  echo "tstamp: $dest already exists" >&2
+  exit 1
+fi
+cp -R -- "$dir/$base" "$dest"

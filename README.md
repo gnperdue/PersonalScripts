@@ -11,4 +11,4 @@ valid directory provided (it does not handle error well).
 * myps - bash - add some extra grep filtering to a ps command.
 * nicepath - bash - pretty print the PATH
 * pwds - zsh - print the last n characters of the current folder (default 20), as "...<path>/".
-* tstamp - bash - copy a file or directory into a new object with a new name of {date}{old name}.
+* tstamp - bash - copy a file or folder beside itself as {seconds since 1970}{old name}.
