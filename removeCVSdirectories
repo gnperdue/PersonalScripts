@@ -1,2 +1,0 @@
-#!/bin/sh
-find . -name CVS -type d -exec rm -rf {} \;
